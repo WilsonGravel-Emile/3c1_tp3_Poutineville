@@ -1,0 +1,179 @@
+@charset "UTF-8";
+@import url(root.css);
+
+/* Style général */
+/* Design version mobile pas besoin de media*/
+body {
+  background-color: var(--main-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+h1 {
+  font-size: var(--texte-titre);
+  font-family: var(--titre-font);
+  font-weight: 500;
+}
+h2 {
+  font-size: var(--texte-h2);
+  font-family: var(--h-font);
+}
+h3 {
+  font-size: var(--texte-h3);
+}
+h4 {
+  font-size: var(--texte-h4);
+  font-family: var(--p-font);
+}
+a,
+a:visited {
+  color: var(--secondary-color);
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+header,
+main,
+footer {
+  display: flex;
+  margin: 0;
+}
+main,
+footer {
+  flex-direction: column;
+  max-width: 90.5%;
+  min-width: 80%;
+}
+
+/*======================== ENTETE =====================*/
+header {
+  min-width: 100vw;
+  min-height: 15vh;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--noir-80);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+header .burger {
+  display: flex;
+  justify-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  margin-right: 5vw;
+}
+
+/*  Mode par défaut sans être cliqué */
+nav {
+  display: none;
+}
+.nav-links {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 1rem;
+}
+
+.nav-links.is-open {
+  display: flex;
+}
+
+/*====================== MAIN ==================*/
+main {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+/* ============ HERO BANNER ============*/
+main .banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  min-height: 84vh;
+  overflow: hidden;
+  gap: 0.25rem;
+}
+
+main .banner h1, h4{
+    z-index: 1;
+} 
+main .banner h4{
+    color: var(--blanc-60);
+    font-weight: 500;
+    backdrop-filter: blur(1px);
+    margin-bottom: 7.25rem;
+}
+main .banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: blur(1px);
+}
+
+/* Class Général : pour texte et bouton */
+.txt-blanc{
+    color: var(--secondary-color);
+}
+.txt-rouge{
+    color: var(--highlight-color);
+}
+
+/*==================================================== Prototype ========================================================*/
+.bg-domino {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: clamp(0.35rem, calc(4vw / var(--cols)), 1.5rem);
+  padding: 0 clamp(0.5rem, 2vw, 2.5rem);
+  opacity: 0.36;
+}
+
+.bg-domino__col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+  will-change: transform;
+}
+
+.bg-domino__col--decalee {
+  margin-top: clamp(2.5rem, 8vw, 9rem);
+}
+
+.bg-domino__col img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: clamp(8px, 1.5vw, 20px);
+}
+
+/* Logo : ne change jamais de taille */
+#logo {
+  width: 6rem;
+  height: 5.5rem;
+  margin: 5vw;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-domino__col {
+    transform: none !important;
+  }
+}

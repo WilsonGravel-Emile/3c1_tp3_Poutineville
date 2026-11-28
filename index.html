@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Emile Lucas Wilson" />
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="js/script_animationbgd.js" defer></script>
+    <title>Poutineville</title>
+  </head>
+  <body>
+            <!-- Proto domino - Test avec IA, vrai version optimisé va être fait par moi-->
+    <div id="bg-domino" class="bg-domino" aria-hidden="true"></div>
+    <header>
+        
+      <a href="/">
+        <img
+          id="logo"
+          src="images/Logo.png"
+          alt="Logo de poutineville, un P avec des ustensils"
+        />
+      </a>
+
+      <button
+        type="button"
+        class="burger"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <img src="images/icons/menu-burger.svg" alt="le bouton burger" />
+      </button>
+      <nav aria-label="Primary">
+        <ul id="nav-links" class="nav-links">
+          <li class="link-menu">
+            <button
+              type="button"
+              class="submenu-toggle"
+              aria-expanded="false"
+              aria-controls="submenu-menu"
+            >
+              Voir le Menu
+            </button>
+            <ul id="submenu-menu" class="nav-menu-links">
+              <li><a href="#burgers">Burgers</a></li>
+              <li><a href="#assiettes">Assiettes</a></li>
+              <li><a href="#sandwich">Sandwich</a></li>
+              <li><a href="#poutines">Poutines</a></li>
+              <li><a href="#boissons">Boissons</a></li>
+              <li><a href="#cree-ta-poutine">Crée ta Poutine</a></li>
+            </ul>
+          </li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#reserver">Réserver maintenant</a></li>
+          <li><a href="#commander">Commander en ligne</a></li>
+          <li><a href="#francais">FR</a></li>
+          <li><a href="#english">EN</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+
+      <section class="banner">
+        <h1><span class="txt-blanc">Poutine</span><span class="txt-rouge">ville</span></h1>
+        <h4>
+          L’art de la poutineville authentique, servi avec passion et un goût
+          urbain
+        </h4>
+        <img src="images/banner.jpg" alt="Une belle poutine" />
+      </section>
+      <!-- Section avec le carousel animation -->
+      <section class="section-carte">
+        <h2>CRÉER VOTRE PROPRE POUTINE</h2>
+        <h3>23 MILLIARDS DE COMBINAISONS</h3>
+        <span class="border"></span>
+        <div class="carousel">
+          <div class="carte-container">
+            <!-- ------------   DÉBUT DES CARTES------------------ -->
+            <!-- frite -->
+            <article class="carte-categorie">
+              <img
+                src="images/icons/icone-frite.png"
+                alt=""
+                class="carte-categorie__icone"
+              />
+              <h4 class="carte-categorie__titre">FRITE</h4>
+              <span class="carte-border"></span>
+              <p class="carte-categorie__sous-titre">4 choix de frite :</p>
+              <ul class="carte-categorie__liste">
+                <li>Coupe maison</li>
+                <li>Juliennes</li>
+                <li>Écrasées</li>
+                <li>Patates douces</li>
+              </ul>
+            </article>
+            <!-- Fromage-->
+            <article class="carte-categorie">
+              <img
+                src="images/icons/icone-fromage.png"
+                alt=""
+                class="carte-categorie__icone"
+              />
+              <h4 class="carte-categorie__titre">Fromage</h4>
+              <span class="carte-border"></span>
+              <p class="carte-categorie__sous-titre">4 choix de fromage :</p>
+              <ul class="carte-categorie__liste">
+                <li>Fromage en grains</li>
+                <li>Mozzarella</li>
+                <li>Suisse</li>
+                <li>Cheddar</li>
+              </ul>
+            </article>
+            <!-- Légumes -->
+            <article class="carte-categorie">
+              <img
+                src="images/icons/icone-frite.png"
+                alt=""
+                class="carte-categorie__icone"
+              />
+              <h4 class="carte-categorie__titre">Légumes</h4>
+              <span class="carte-border"></span>
+              <p class="carte-categorie__sous-titre">14 choix de légumes :</p>
+              <ul class="carte-categorie__liste">
+                <li>Tomates</li>
+                <li>Oignons caramélisé</li>
+                <li>Oignons verts</li>
+                <li>Champignons sauté</li>
+                <li>Pois verts</li>
+                <li>Blé d’inde</li>
+                <li>Jalapenos</li>
+                <li>Olives Noires</li>
+                <li>Poivrons Rouges rôtis</li>
+                <li>Salade de chou</li>
+                <li>Guacamole</li>
+                <li>Rondelle d’oignons</li>
+                <li>Tofu</li>
+              </ul>
+            </article>
+            <!-- VIANDE -->
+            <article class="carte-categorie">
+              <img
+                src="images/icons/icone-frite.png"
+                alt=""
+                class="carte-categorie__icone"
+              />
+              <h4 class="carte-categorie__titre">Viande</h4>
+              <span class="carte-border"></span>
+              <p class="carte-categorie__sous-titre">13 choix de viande :</p>
+              <ul class="carte-categorie__liste">
+                <li>Poulet croustillant</li>
+                <li>Steak philly</li>
+                <li>Viande Fumée</li>
+                <li>Porc effiloché</li>
+                <li>Bœuf braisé</li>
+                <li>Œuf</li>
+                <li>Saucisse</li>
+                <li>Pogo</li>
+                <li>Bœuf haché</li>
+                <li>Pepperoni</li>
+                <li>Saucisses italiennes</li>
+                <li>Bacon</li>
+                <li>Poulet</li>
+              </ul>
+            </article>
+            <!-- SAUCE -->
+            <article class="carte-categorie">
+              <img
+                src="images/icons/icone-frite.png"
+                alt=""
+                class="carte-categorie__icone"
+              />
+              <h4 class="carte-categorie__titre">Sauce</h4>
+              <span class="carte-border"></span>
+              <p class="carte-categorie__sous-titre">5 choix de sauce :</p>
+              <ul class="carte-categorie__liste">
+                <li>Poutine</li>
+                <li>Sauce de vin rouge</li>
+                <li>Sauce au poivre</li>
+                <li>Sauce épicé</li>
+                <li>Sauce à la viande</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <!-- ------------------------- FIN DES CARTES ------------------------ -->
+        <button>Voir le Menu</button>
+      </section>
+      <section class="info-pt">
+        <article></article>
+        <aside>
+          <img src="" alt="" />
+        </aside>
+      </section>
+      <section class="critique"></section>
+      <section class="lettre-information"></section>
+    </main>
+    <footer>
+      <span class="border"></span>
+      <div class="info-pd"></div>
+      <span class="border"></span>
+    </footer>
+  </body>
+</html>
