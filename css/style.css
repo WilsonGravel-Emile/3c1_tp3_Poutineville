@@ -65,29 +65,144 @@ header .burger {
   border: 0;
   cursor: pointer;
   margin-right: 5vw;
+  padding: 0.75rem;
 }
 
-/*  Mode par défaut sans être cliqué */
+header .burger img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Menu burger ferme par defaut */
 nav {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  overflow: hidden;
+  background-color: var(--main-color);
+  width: 100%;
+  max-height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-1rem);
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.35s ease,
+    visibility 0s linear 0.35s;
+  z-index: 3;
+
+}
+/* Blur - seulement quand le menu est ouvert */
+.blur {
+  position: fixed;
+  inset: 15vh 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: rgb(0 0 0 / 10%);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+/* quand le nav met l'opacité à 1 pour quelle soit visible */
+body:has(.nav-links.is-open) .blur {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease;
 }
 .nav-links {
-  display: none;
+  display: flex;
   list-style: none;
   margin: 0;
   padding: 0;
   flex-direction: column;
   gap: 0.75rem;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: #ffffff;
-  padding: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--noir-80);
+  padding: 1.25rem 5vw 2rem;
+  height: 100%;
+
+}
+/* Quand le bouton est cliqué le menu va pop down avec une transition de ease */
+nav.is-open,
+nav:has(.nav-links.is-open) {
+  max-height: calc(100vh - 15vh);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.35s ease,
+    visibility 0s;
+  
 }
 
-.nav-links.is-open {
+.nav-links li {
+  width: 100%;
+}
+
+.nav-links a,
+.nav-links .submenu-toggle {
   display: flex;
+  align-items: center;
+  min-height: 5rem;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--secondary-color);
+  font-family: var(--p-font);
+  font-size: var(--texte-h4);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--noir-40);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+/* Au hover ou au toggle met la couleur rouge */
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links .submenu-toggle:hover,
+.nav-links .submenu-toggle:focus-visible {
+  color: var(--highlight-color);
+  text-decoration: none;
+}
+
+.nav-menu-links {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  visibility: hidden;
+  max-height: 0;
+  opacity: 0;
+  padding: 0.25rem 0 0.75rem 1.25rem;
+  transition: all 0.3s;
+}
+
+.nav-menu-links li a {
+  min-height: 2.5rem;
+  border: 0;
+  font-size: 1rem;
+  color: var(--blanc-60);
+}
+
+.submenu-toggle[aria-expanded="true"] + .nav-menu-links,
+.nav-menu-links.is-open {
+  max-height: 20rem;
+  opacity: 1;
+  visibility: visible;
+  transition: all 0.3s;
 }
 
 /*====================== MAIN ==================*/
@@ -109,7 +224,9 @@ main .banner {
 
 main .banner h1, h4{
     z-index: 1;
-} 
+
+}
+ /* backdrop-filter pour aider avec   */
 main .banner h4{
     color: var(--blanc-60);
     font-weight: 500;
