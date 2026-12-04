@@ -14,10 +14,11 @@ const btnMenu = document.querySelector(".submenu-toggle");
  *  - .toggle > permet d'ajouter la et enlever la classe isOpen
  *  - .setAttribute("aria-expanded"...) permet d'ajouter l'attribut is-open au bouton burger
  * @param string is-open permet d'ouvrir le menu sur css
- * @return none
+ * @return string aria-expanded permet de retourner true ou false pour le bouton burger
  */
 oBurger.addEventListener("click", () =>{
     const isOpen = navLinks.classList.toggle("is-open");
+    oBurger.classList.toggle("is-open", isOpen);
     oBurger.setAttribute("aria-expanded", String(isOpen));
 })
 

@@ -51,6 +51,7 @@ footer {
 header {
   min-width: 100vw;
   min-height: 15vh;
+  max-height: 15vh;
   justify-content: space-between;
   align-items: center;
   background-color: var(--noir-80);
@@ -69,8 +70,14 @@ header .burger {
 }
 
 header .burger img {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  transition: transform 0.35s ease;
+}
+
+header .burger.is-open img {
+  transform: rotate(90deg);
+  transition: transform 0.35s ease;
 }
 
 /* Menu burger ferme par defaut */
@@ -292,5 +299,90 @@ main .banner img {
 @media (prefers-reduced-motion: reduce) {
   .bg-domino__col {
     transform: none !important;
+  }
+}
+
+/* VERSION TABLETTE */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* La nav s'ouvre depuis la gauche sur la version tablette */
+  nav {
+    position: fixed;
+    top: 15vh;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: min(30vw, 28rem);
+    max-height: none;
+    height: 85vh;
+    justify-content: flex-start;
+    align-items: flex-start;
+    box-shadow: 1rem 1.25rem 2.5rem rgb(0 0 0 / 35%);
+    transform: translateX(-100%);
+  }
+
+  nav.is-open,
+  nav:has(.nav-links.is-open) {
+    transform: translateX(0);
+  }
+
+  .nav-links {
+    min-height: 100%;
+  }
+}
+
+/* Version Desktop */
+@media (min-width: 1025px) {
+  header {
+    justify-content: flex-start;
+  }
+  header .burger {
+    display: none;
+  }
+    /* Sur la version pc la nav est toujours visible 
+        et les nav-links sont affichés en ligne */
+  nav {
+    position: static;
+    /* align-content: flex-start;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: center; */
+    width: auto;
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  .nav-links {
+    flex-flow: row;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+  .nav-links > li {
+    width: auto;
+  }
+  .nav-links a,
+  .nav-links .submenu-toggle {
+    min-height: auto;
+    width: auto;
+    border: 0;
+    font-size: var(--texte-h4);
+  }
+  .link-menu {
+    position: relative;
+  }
+  .nav-menu-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: max-content;
+    padding-left: 0.75rem;
+    background: var(--noir-80);
+    box-shadow: 1rem 1.25rem 2.5rem rgb(0 0 0 / 35%);
+    border-radius: clamp(8px, 1.5vw, 20px);
   }
 }
